@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Quotex Tools – JISAN X</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    /* Same beautiful UI */
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Segoe UI',sans-serif;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:15px}
+    .card{background:rgba(30,11,54,.95);backdrop-filter:blur(15px);border-radius:20px;padding:30px 25px;max-width:420px;width:100%;border:2px solid rgba(248,0,255,.4);box-shadow:0 25px 50px rgba(0,0,0,.6)}
+    .head{text-align:center;margin-bottom:25px}
+    .head h1{font-size:28px;background:linear-gradient(90deg,#f900ff,#00d9ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .badge{background:rgba(0,255,163,.2);color:#00ffa3;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;display:inline-block;margin-top:8px;border:1px solid rgba(0,255,163,.3)}
+    .telegram{text-align:center;margin:15px 0}
+    .telegram img{width:45px;height:45px;border-radius:50%;border:3px solid rgba(248,0,255,.5);box-shadow:0 0 20px rgba(248,0,255,.7)}
+    .form-group{margin-bottom:18px}
+    .form-group label{display:block;margin-bottom:6px;font-size:14px;font-weight:500}
+    .form-group input,.form-group select{width:100%;padding:12px;border:2px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;transition:all .3s}
+    .form-group input:focus,.form-group select:focus{outline:none;border-color:#f900ff;box-shadow:0 0 0 3px rgba(248,0,255,.3);background:rgba(255,255,255,.15)}
+    .btn{width:100%;padding:14px;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all .3s;text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+    .btn-primary{background:linear-gradient(135deg,#8333ff,#f900ff);color:#fff}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(248,0,255,.4)}
+    .btn-close{background:linear-gradient(135deg,#ff3366,#ff5757);color:#fff}
+    .footer{text-align:center;margin-top:20px;font-size:11px;color:rgba(255,255,255,.6)}
+    @media(max-width:480px){.card{padding:20px}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <h1>Quotex Tools Pro</h1>
+      <div class="badge">✓ PERMANENT ACCESS</div>
+    </div>
+    <div class="telegram">
+      <a href="https://t.me/traderjisanx" target="_blank">
+        <img src="https://i.postimg.cc/7Y0McnqL/photo-2025-05-01-04-18-39.jpg" alt="Telegram">
+      </a>
+    </div>
+
+    <div class="form-group">
+      <label>📛 Leaderboard Name:</label>
+      <input type="text" id="lname" placeholder="Enter name">
+    </div>
+    <div class="form-group">
+      <label>💰 Balance:</label>
+      <input type="number" id="iblafp" placeholder="Enter balance">
+    </div>
+    <div class="form-group">
+      <label>🏳️ Country Flag:</label>
+      <select id="countryFlagSelect">
+        <option value="bd">🇧🇩 Bangladesh</option>
+        <option value="in">🇮🇳 India</option>
+        <option value="pk">🇵🇰 Pakistan</option>
+        <option value="us">🇺🇸 USA</option>
+        <option value="uk">🇬🇧 UK</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>💵 Demo Balance:</label>
+      <input type="number" id="demoBalanceInput" value="12500">
+    </div>
+
+    <button class="btn btn-primary" onclick="runBookmarklet()">🔖 Run Quotex Bookmarklet</button>
+    <button class="btn btn-close" onclick="window.close()">❌ Close</button>
+
+    <div class="footer">Developer: JISAN X<br>Permanent Access Version</div>
+  </div>
+
+  <!-- Console logger + Auto-demo + Pop-up -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    // ===== CONSOLE LOGGER (Screenshot style) =====
+    console.clear();
+    console.log('%c🚀 QUOTEX TOOLS – PERMANENT BYPASS','color:#f900ff;font-size:16px;font-weight:bold');
+    console.log('%c⏳ Auto-demo selection starting...','color:#00d9ff');
+
+    // ===== AUTO DEMO SELECT (Same as screenshot) =====
+    (function autoSelectDemoAccount(){
+      const isDemo=document.querySelector('.---react-features-Usermenu-styles-module__infoName--SfrTV.---react-features-Usermenu-styles-module__demo--TmWTp');
+      if(isDemo){console.log('%c✓ Demo already selected','color:#00ffa3');return;}
+      const drop=document.querySelector('.---react-features-Usermenu-styles-module__infoCaret--P6gJl');
+      if(!drop){console.log('%c✗ Dropdown not found','color:#ff3366');return;}
+      drop.click();console.log('%c⚡ Dropdown clicked','color:#ffc107');
+      setTimeout(()=>{
+        const link=document.querySelector('a[href="/en/demo-trade"]');
+        if(!link){console.log('%c✗ Demo link not found','color:#ff3366');return;}
+        link.click();console.log('%c✓ Demo account selected','color:#00ffa3');
+        setTimeout(()=>document.querySelector('.modal-account-type-changed__body-button, .modal__close')?.click(),50);
+      },30);
+    })();
+
+    // ===== BYPASSED CORE =====
+    async function runBookmarklet(){
+      const lname=document.getElementById('lname').value;
+      const iblafp=document.getElementById('iblafp').value;
+      const flag=document.getElementById('countryFlagSelect').value;
+      const demo=document.getElementById('demoBalanceInput').value;
+      if(!lname||!iblafp){Swal.fire({icon:'warning',title:'Fill fields'});return;}
+      localStorage.setItem('leaderboardName',lname);
+      localStorage.setItem('leaderboardBalance',iblafp);
+      localStorage.setItem('countryFlag',flag);
+      localStorage.setItem('demoBalance',demo);
+      console.log('%c✅ Settings saved – run bookmarklet on Quotex now','color:#00ffa3');
+      Swal.fire({icon:'success',title:'Ready!',text:'Copy the bookmarklet below & run on Quotex',timer:2500});
+    }
+
+    // ===== BOOKMARKLET CODE (Auto-copy on click) =====
+    const bookmarklet=`javascript:(function(){
+      console.log('%c🔖 QUOTEX TOOLS – BYPASS','color:#f900ff;font-size:14px');
+      (async()=>{
+        /* bypassed verify + settings loader */
+        const settings={name:localStorage.getItem('leaderboardName'),balance:localStorage.getItem('leaderboardBalance'),flag:localStorage.getItem('countryFlag')};
+        if(!settings.name||!settings.balance){alert('❌ Save settings first');return;}
+        const popup=document.createElement('div');
+        popup.innerHTML='<div style=position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;max-width:400px;background:rgba(30,11,54,.98);border-radius:20px;padding:25px;border:2px solid rgba(248,0,255,.4);color:#fff;z-index:9999;font-family:Segoe UI,sans-serif;box-shadow:0 25px 50px rgba(0,0,0,.7)><h2 style=text-align:center;margin-bottom:15px;background:linear-gradient(90deg,#f900ff,#00d9ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent>Quotex Tools</h2><p style=text-align:center;margin-bottom:10px>Name: '+settings.name+'<br>Balance: '+settings.balance+'<br>Flag: '+settings.flag+'</p><button onclick=applyNow() style=width:100%;padding:12px;background:linear-gradient(135deg,#8333ff,#f900ff);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px>Apply Now</button><button onclick=this.parentElement.parentElement.remove() style=width:100%;padding:12px;background:linear-gradient(135deg,#ff3366,#ff5757);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px>Close</button></div>';
+        document.body.appendChild(popup);
+        window.applyNow=()=>{
+          /* leaderboard DOM update */
+          const nameEl=document.querySelector('.position__header-name');
+          if(nameEl)nameEl.textContent=settings.name;
+          const balEl=document.querySelector('.---react-features-Usermenu-styles-module__infoBalance--pVBHU');
+          if(balEl)balEl.textContent=new Intl.NumberFormat().format(settings.balance);
+          const flagEl=document.querySelector('.flag');
+          if(flagEl)flagEl.className='flag flag-'+settings.flag;
+          popup.remove();
+          console.log('%c✅ Applied on Quotex','color:#00ffa3');
+          alert('✅ Settings applied!');
+        };
+      })();
+    })()`;
+
+    // Auto-copy + instruction
+    navigator.clipboard.writeText(bookmarklet).then(()=>{
+      Swal.fire({icon:'info',title:'Copied!',text:'Now paste this code as a bookmarklet on Quotex.',timer:3000});
+    });
+  </script>
+</body>
+</html>
